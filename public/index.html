@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Application</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base styles for dynamically added list items (messages) */
+        #chatList li {
+            background-color: #f3f4f6; /* bg-gray-100 */
+            color: #1f2937; /* text-gray-800 */
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            border-top-left-radius: 0.25rem;
+            max-width: 80%;
+            word-wrap: break-word;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Optional: If your client.js adds a class like 'sent' to outgoing messages, 
+           this will style them differently (e.g., blue bubble, aligned right) */
+        #chatList li.sent {
+            background-color: #2563eb; /* bg-blue-600 */
+            color: #ffffff; /* text-white */
+            margin-left: auto;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Chat Container -->
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col h-[650px]">
+        
+        <!-- Header -->
+        <div class="bg-blue-600 text-white p-4 flex items-center gap-3 shadow-md">
+            <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+            <h1 class="font-semibold text-lg tracking-wide">Chat Application</h1>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <ul id="chatList" class="flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth">
+            <!-- Messages will be dynamically appended here by client.js -->
+            <!-- Example of how a message will look: -->
+            <!-- <li>Hello! This is a sample message.</li> -->
+            <!-- <li class="sent">Hi there! This is a sent message.</li> -->
+        </ul>
+
+        <!-- Typing Indicator -->
+        <p id="typing" class="px-4 py-1 text-sm text-gray-500 italic min-h-[1.75rem] flex items-center">
+            <!-- Typing text will appear here -->
+        </p>
+
+        <!-- Input Form -->
+        <form id="chatForm" class="p-4 border-t border-gray-200 bg-gray-50 flex gap-2">
+            <input 
+                type="text" 
+                id="chatbox" 
+                placeholder="Type a message..." 
+                autocomplete="off"
+                class="flex-1 border border-gray-300 rounded-full px-5 py-2.5 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            >
+            <button 
+                type="submit" 
+                class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-6 py-2.5 transition-colors duration-200 flex items-center gap-1 shadow-sm"
+            >
+                <span>Send</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+</body>
+</html>
